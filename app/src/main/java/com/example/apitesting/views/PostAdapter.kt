@@ -1,10 +1,12 @@
-package com.example.apitesting
+package com.example.apitesting.views
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.apitesting.R
+import com.example.apitesting.models.PostModel
 
 class PostAdapter(private var fullList: List<PostModel>) : RecyclerView.Adapter<PostAdapter.PostViewHolder>() {
 
@@ -32,8 +34,13 @@ class PostAdapter(private var fullList: List<PostModel>) : RecyclerView.Adapter<
         displayList = if (query.isEmpty()) {
             fullList
         } else {
-            fullList.filter {
-                it.title.contains(query, ignoreCase = true)
+            fullList.filter { post ->
+
+                val titleMatches = post.title.contains(query, ignoreCase = true)
+
+                val bodyMatches = post.body.contains(query, ignoreCase = true)
+
+                titleMatches || bodyMatches
             }
         }
         notifyDataSetChanged()
